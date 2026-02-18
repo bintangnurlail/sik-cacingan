@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waspada Cacingan - Edukasi untuk Anak & Remaja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/releases/v6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Menggunakan Chart.js untuk grafik interaktif -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .section-fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 350px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-shield-virus text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-blue-900 tracking-tight">CegahCacingan</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-semibold text-gray-600">
+                    <a href="#identifikasi" class="hover:text-blue-600 transition">Identifikasi</a>
+                    <a href="#faktor" class="hover:text-blue-600 transition">Faktor Risiko</a>
+                    <a href="#sukabumi" class="hover:text-blue-600 transition">Data Sukabumi</a>
+                    <a href="#intervensi" class="hover:text-blue-600 transition">Intervensi & Solusi</a>
+                </div>
+                <button class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient text-white py-20 px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Lindungi Generasi Muda dari <span class="text-blue-200 text-underline">Cacingan</span>
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Panduan lengkap pencegahan dan analisis data kasus infeksi cacing di wilayah Sukabumi.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#intervensi" class="bg-white text-blue-600 px-8 py-3 rounded-full font-bold hover:bg-blue-50 transition shadow-lg">Pelajari Pencegahan</a>
+                <a href="#sukabumi" class="bg-blue-700 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-800 transition shadow-lg">Lihat Grafik Kasus</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Identifikasi Masalah -->
+    <section id="identifikasi" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">Tahap 1</span>
+            <h2 class="text-3xl font-bold mt-2 text-gray-900">Identifikasi Masalah</h2>
+            <div class="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800" alt="Kebersihan Anak" class="rounded-2xl shadow-2xl">
+            </div>
+            <div class="space-y-6">
+                <h3 class="text-2xl font-bold text-gray-800">Dampak Nyata Cacingan</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Infeksi cacing sering dianggap remeh, padahal dampaknya sangat sistemik bagi anak dan remaja, terutama di lingkungan padat penduduk.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-lg mr-4 mt-1">
+                            <i class="fas fa-brain text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">Gangguan Kognitif</p>
+                            <p class="text-sm text-gray-500">Penyerapan nutrisi yang buruk menghambat perkembangan otak dan daya ingat.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-lg mr-4 mt-1">
+                            <i class="fas fa-weight-scale text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">Malnutrisi Kronis</p>
+                            <p class="text-sm text-gray-500">Cacing mencuri protein dan zat besi, menyebabkan wajah pucat dan lemas.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Faktor Risiko -->
+    <section id="faktor" class="bg-gray-100 py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">Tahap 2</span>
+                <h2 class="text-3xl font-bold mt-2 text-gray-900">Faktor yang Mempengaruhi</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm card-hover border-b-4 border-blue-500">
+                    <div class="text-blue-600 text-4xl mb-6"><i class="fas fa-house-chimney-window"></i></div>
+                    <h4 class="text-xl font-bold mb-2">Sosial-Lingkungan</h4>
+                    <p class="text-gray-600 text-sm">Kepadatan hunian dan akses air bersih yang belum merata di beberapa titik wilayah.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm card-hover border-b-4 border-blue-500">
+                    <div class="text-blue-600 text-4xl mb-6"><i class="fas fa-soap"></i></div>
+                    <h4 class="text-xl font-bold mb-2">Perilaku Higienitas</h4>
+                    <p class="text-gray-600 text-sm">Rendahnya kesadaran mencuci tangan setelah bermain di tanah atau sebelum makan.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm card-hover border-b-4 border-blue-500">
+                    <div class="text-blue-600 text-4xl mb-6"><i class="fas fa-shoe-prints"></i></div>
+                    <h4 class="text-xl font-bold mb-2">Proteksi Diri</h4>
+                    <p class="text-gray-600 text-sm">Banyaknya anak yang bermain tanpa alas kaki (sendal) di area lembab.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SECTION: Data Sukabumi -->
+    <section id="sukabumi" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">Data Interaktif</span>
+            <h2 class="text-3xl font-bold mt-2 text-gray-900">Grafik Kasus di Sukabumi</h2>
+            <p class="text-gray-500 mt-2 italic text-sm">(Klik atau sentuh batang grafik untuk melihat angka detail)</p>
+        </div>
+
+        <div class="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-blue-50">
+            <div class="chart-container">
+                <canvas id="sukabumiBarChart"></canvas>
+            </div>
+            
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-6 bg-blue-50 rounded-2xl">
+                    <h4 class="font-bold text-blue-900 mb-2 underline">Kesimpulan Data</h4>
+                    <p class="text-sm text-blue-800 leading-relaxed">
+                        Data menunjukkan tren penurunan yang signifikan sejak tahun 2020. Penurunan paling drastis terjadi antara 2020-2021 berkat program distribusi obat cacing masal di Puskesmas Sukabumi.
+                    </p>
+                </div>
+                <div class="p-6 bg-green-50 rounded-2xl">
+                    <h4 class="font-bold text-green-900 mb-2 underline">Target 2025</h4>
+                    <p class="text-sm text-green-800 leading-relaxed">
+                        Dengan intervensi perilaku hidup bersih dan sehat (PHBS), diharapkan pada tahun 2025 prevalensi cacingan di Sukabumi bisa ditekan hingga di bawah 500 kasus per tahun.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Output & Intervensi (REVISED) -->
+    <section id="intervensi" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">Tahap 3</span>
+            <h2 class="text-3xl font-bold mt-2 text-gray-900">Panduan Solusi & Intervensi</h2>
+            <div class="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Personal Hygiene -->
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 card-hover">
+                <div class="flex items-center mb-6">
+                    <div class="bg-blue-600 p-3 rounded-2xl mr-4">
+                        <i class="fas fa-user-clean text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Menjaga Kebersihan Diri</h4>
+                </div>
+                <ul class="space-y-4 text-gray-600 text-sm">
+                    <li class="flex items-start"><i class="fas fa-check-circle text-blue-500 mr-2 mt-1"></i> <span><b>Cuci tangan</b> dengan sabun sebelum makan, setelah buang air, dan menyentuh tanah.</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-blue-500 mr-2 mt-1"></i> <span><b>Gunting kuku</b> secara teratur agar tidak menjadi sarang telur cacing.</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-blue-500 mr-2 mt-1"></i> <span><b>Gunakan alas kaki</b> saat keluar rumah untuk mencegah cacing masuk lewat kulit kaki.</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-blue-500 mr-2 mt-1"></i> <span><b>Hindari kebiasaan</b> menggigit kuku.</span></li>
+                </ul>
+            </div>
+
+            <!-- Food Safety -->
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 card-hover">
+                <div class="flex items-center mb-6">
+                    <div class="bg-orange-500 p-3 rounded-2xl mr-4">
+                        <i class="fas fa-utensils text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Kebersihan Makanan & Minuman</h4>
+                </div>
+                <ul class="space-y-4 text-gray-600 text-sm">
+                    <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mr-2 mt-1"></i> <span>Masak makanan hingga <b>matang sempurna</b> (daging sapi, babi, dan ikan).</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mr-2 mt-1"></i> <span>Cuci bersih <b>sayuran dan buah</b> di bawah air mengalir sebelum dimakan.</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mr-2 mt-1"></i> <span>Minum air yang sudah dimasak atau <b>air kemasan terjamin</b>.</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-orange-500 mr-2 mt-1"></i> <span><b>Tutup makanan</b> dengan tudung saji untuk menghindari lalat.</span></li>
+                </ul>
+            </div>
+
+            <!-- Environment -->
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 card-hover">
+                <div class="flex items-center mb-6">
+                    <div class="bg-green-600 p-3 rounded-2xl mr-4">
+                        <i class="fas fa-leaf text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Kebersihan Lingkungan</h4>
+                </div>
+                <ul class="space-y-4 text-gray-600 text-sm">
+                    <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i> <span><b>Buang air besar di jamban/toilet</b>, bukan di tempat terbuka.</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i> <span>Bersihkan <b>kotoran hewan peliharaan</b> segera dengan sarung tangan.</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i> <span>Jaga <b>sanitasi rumah</b> dan lingkungan sekitar agar tetap bersih.</span></li>
+                </ul>
+            </div>
+
+            <!-- Medical Measures -->
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 card-hover">
+                <div class="flex items-center mb-6">
+                    <div class="bg-red-500 p-3 rounded-2xl mr-4">
+                        <i class="fas fa-pills text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tindakan Medis Pencegahan</h4>
+                </div>
+                <ul class="space-y-4 text-gray-600 text-sm">
+                    <li class="flex items-start"><i class="fas fa-check-circle text-red-500 mr-2 mt-1"></i> <span><b>Minum obat cacing rutin</b> minimal 2x setahun (setiap 6 bulan).</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-red-500 mr-2 mt-1"></i> <span>Berikan <b>obat cacing pada hewan peliharaan</b> secara berkala.</span></li>
+                    <li class="flex items-start"><i class="fas fa-check-circle text-red-500 mr-2 mt-1"></i> <span>Konsultasi ke Puskesmas jika muncul gejala lemas atau pucat kronis.</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-500 py-12 px-4 text-center">
+        <p class="text-sm">&copy; 2024 Portal Kesehatan Masyarakat Sukabumi</p>
+        <p class="text-xs mt-2 uppercase tracking-widest">Edukasi - Pencegahan - Aksi</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            // Setup Grafik Batang menggunakan Chart.js
+            const ctxBar = document.getElementById('sukabumiBarChart').getContext('2d');
+            
+            const gradient = ctxBar.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(37, 99, 235, 1)');   
+            gradient.addColorStop(1, 'rgba(14, 165, 233, 0.6)'); 
+
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024 (Pred)'],
+                    datasets: [{
+                        label: 'Jumlah Kasus Terdeteksi',
+                        data: [1450, 1210, 1080, 920, 750],
+                        backgroundColor: gradient,
+                        borderColor: '#1e40af',
+                        borderWidth: 1,
+                        borderRadius: 8,
+                        hoverBackgroundColor: '#1d4ed8',
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1e293b',
+                            titleFont: { size: 16, weight: 'bold' },
+                            bodyFont: { size: 14 },
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.parsed.y} Kasus`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f1f5f9' },
+                            ticks: { font: { family: 'Inter', size: 12 } },
+                            title: { display: true, text: 'Jumlah Individu', font: { weight: 'bold' } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter', size: 12, weight: 'bold' } }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('section-fade');
+                observer.observe(section);
+            });
+        };
+    </script>
+</body>
+</html>
